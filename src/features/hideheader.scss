@@ -10,11 +10,17 @@
 @media (max-height: 37.5rem) {
   /* - Mixins - */
 
+  // Optional selector suffix
+  @function header-suffix($target) {
+    @if $target {
+      @return ' #{$target}';
+    }
+    @return '';
+  }
+
   /* Selectors to block the header */
   @mixin blocked-header($target: null) {
-    $suffix: if(
-      sass($target): ' #{$target}' ; else: '',
-    );
+    $suffix: header-suffix($target);
 
     // Header hover
     &:hover#{$suffix},
@@ -29,9 +35,7 @@
   }
 
   @mixin has-blocked-header($target: null) {
-    $suffix: if(
-      sass($target): ' #{$target}' ; else: '',
-    );
+    $suffix: header-suffix($target);
 
     // Header hover
     &:has(#masthead-container:hover)#{$suffix},
@@ -57,36 +61,43 @@
     transition:
       margin-top 0.3s ease var(--timeheaderclosing),
       padding-top 0.3s ease var(--timeheaderclosing) !important;
-  }
-  /* Hidden header icon (eye icon) */
-  ytd-mini-guide-renderer:before {
-    background-image: var(--imgeye);
-    filter: invert(0.35);
-    background-size: 35px 35px;
-    display: inline-block;
-    width: 35px;
-    height: 35px;
-    content: '';
-    position: fixed;
-    top: 10px;
-    left: calc(18px - 118px * var(--keepheader));
-    opacity: calc(1 - var(--keepheader)) !important;
-    transition: opacity 0.3s ease var(--timeheaderclosing);
-  }
-  ytd-app > #content {
-    /* Showing header container */
-    &:has(ytd-mini-guide-renderer:hover) #masthead-container:not(:has(#masthead[is-watch-page])) {
-      margin-top: 0px !important;
-      transition:
-        margin-top 0.3s ease var(--timeheaderopening),
-        opacity 0.3s ease var(--timeheaderopening) !important;
-      opacity: 1 !important;
-    }
 
-    /* Showing header container (video page) */
-    &:has(ytd-mini-guide-renderer:hover) #masthead-container:has(#masthead[is-watch-page]) {
-      opacity: 1 !important;
-      transition: opacity 0.3s ease var(--timeheaderopening) !important;
+    /* Hidden header icon */
+    &::before {
+      content: '';
+      position: fixed;
+      top: 10px;
+      left: calc(18px - 118px * var(--keepheader));
+      display: inline-block;
+      width: 35px;
+      height: 35px;
+      background: var(--imgeye) center / 35px 35px no-repeat;
+      filter: invert(0.35);
+      opacity: calc(1 - var(--keepheader)) !important;
+      transition: opacity 0.3s ease var(--timeheaderclosing);
+    }
+  }
+
+  ytd-app > #content {
+    /* Showing header on hover */
+    &:has(ytd-mini-guide-renderer:hover) {
+      #masthead-container:not(:has(#masthead[is-watch-page])) {
+        margin-top: 0 !important;
+        opacity: 1 !important;
+        transition:
+          margin-top 0.3s ease var(--timeheaderopening),
+          opacity 0.3s ease var(--timeheaderopening) !important;
+      }
+
+      #masthead-container:has(#masthead[is-watch-page]) {
+        opacity: 1 !important;
+        transition: opacity 0.3s ease var(--timeheaderopening) !important;
+      }
+
+      ytd-page-manager {
+        margin-top: var(--ytd-toolbar-height) !important;
+        transition: margin-top 0.3s ease var(--timeheaderopening) !important;
+      }
     }
 
     /* Moving page higher */
@@ -95,44 +106,33 @@
       transition: margin-top 0.3s ease var(--timeheaderclosing) !important;
     }
 
-    /* Moving page back */
-    &:has(ytd-mini-guide-renderer:hover) ytd-page-manager {
-      margin-top: var(--ytd-toolbar-height) !important;
-      transition: margin-top 0.3s ease var(--timeheaderopening) !important;
-    }
-
     /* - Header container - */
     #masthead-container {
-      /* Hiding header container */
+      /* Hiding header */
       &:not(:has(#masthead[is-watch-page])) {
         margin-top: calc(-1 * var(--ytd-toolbar-height) * (1 - var(--keepheader)) * (1 - var(--hideheadermethod))) !important;
+        opacity: calc(1 - (1 - var(--keepheader)) * var(--hideheadermethod)) !important;
         transition:
           margin-top 0.3s ease var(--timeheaderclosing),
           opacity 0.3s ease var(--timeheaderclosing) !important;
-        /* Other method */
-        opacity: calc(1 - (1 - var(--keepheader)) * var(--hideheadermethod)) !important;
-      }
 
-      /* Hiding header container (video page) */
-      &:has(#masthead[is-watch-page]) {
-        opacity: var(--keepheader) !important;
-        transition: opacity 0.3s ease var(--timeheaderclosing);
-      }
-
-      /* Showing header container */
-      &:not(:has(#masthead[is-watch-page])) {
-        @include blocked-header() {
-          margin-top: 0px !important;
+        /* Showing header */
+        @include blocked-header {
+          margin-top: 0 !important;
+          opacity: 1 !important;
           transition:
             margin-top 0.3s ease var(--timeheaderopening),
             opacity 0.3s ease var(--timeheaderopening) !important;
-          opacity: 1 !important;
         }
       }
 
-      /* Showing header container (video page) */
+      /* Hiding header on video page */
       &:has(#masthead[is-watch-page]) {
-        @include blocked-header() {
+        opacity: var(--keepheader) !important;
+        transition: opacity 0.3s ease var(--timeheaderclosing);
+
+        /* Showing header on video page */
+        @include blocked-header {
           opacity: 1 !important;
           transition: opacity 0.3s ease var(--timeheaderopening) !important;
         }
@@ -147,28 +147,26 @@
 
     /* Decrease side bar height to make header clickable */
     @include has-blocked-header('ytd-mini-guide-renderer') {
-      margin-top: 0px !important;
-      padding-top: 0px !important;
+      margin-top: 0 !important;
+      padding-top: 0 !important;
       transition:
         margin-top 0.3s ease var(--timeheaderopening),
         padding-top 0.3s ease var(--timeheaderopening) !important;
     }
 
-    /* Hiding hidden header icon */
-    @include has-blocked-header('ytd-mini-guide-renderer:before') {
-      opacity: 0 !important;
+    /* Hiding header icon */
+    @include has-blocked-header('ytd-mini-guide-renderer::before') {
       left: -50px;
+      opacity: 0 !important;
       transition: opacity 0.3s ease var(--timeheaderopening);
     }
 
     /* - Channel Page - */
-    /* Moving page higher */
     ytd-browse[page-subtype='channels'] tp-yt-app-header#header {
       margin-top: calc(var(--ytd-toolbar-height) * var(--keepheader)) !important;
       transition: margin-top 0.3s ease var(--timeheaderclosing) !important;
     }
 
-    /* Moving page back */
     @include has-blocked-header('ytd-browse[page-subtype="channels"] tp-yt-app-header#header') {
       margin-top: var(--ytd-toolbar-height) !important;
       transition: margin-top 0.3s ease var(--timeheaderopening) !important;
@@ -180,36 +178,40 @@
     #frosted-glass {
       max-height: var(--ytd-toolbar-height) !important;
       margin-top: calc(-1 * var(--ytd-toolbar-height) * (1 - var(--keepheader)) * (1 - var(--hideheadermethod))) !important;
+      opacity: calc(1 - (1 - var(--keepheader)) * var(--hideheadermethod)) !important;
       transition:
         margin-top 0.3s ease var(--timeheaderclosing),
         opacity 0.3s ease var(--timeheaderclosing) !important;
-      /* Other method */
-      opacity: calc(1 - (1 - var(--keepheader)) * var(--hideheadermethod)) !important;
     }
-    /* Showing header container */
+
+    /* Showing header background */
     @include has-blocked-header('#frosted-glass') {
-      margin-top: 0px !important;
+      margin-top: 0 !important;
+      opacity: 1 !important;
       transition:
         margin-top 0.3s ease var(--timeheaderopening),
         opacity 0.3s ease var(--timeheaderopening) !important;
-      opacity: 1 !important;
     }
   }
 
   /* - Extras - */
+
   /* Removing padding from watch page */
   ytd-watch-flexy > #columns > div {
     padding-top: 5px !important;
   }
+
   /* Removing chips from Home */
   #header ytd-feed-filter-chip-bar-renderer {
     display: none !important;
   }
-  /* Removing chip (sort playlist) from Playlist Page */
+
+  /* Removing sort playlist chip from Playlist Page */
   ytd-item-section-renderer #header,
   yt-item-section-renderer #header {
     display: none !important;
   }
+
   /* Maximizing video player height */
   ytd-watch-flexy:not(:has(#columns ytd-player video)) #full-bleed-container {
     height: 100dvh !important;
