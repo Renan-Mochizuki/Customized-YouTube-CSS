@@ -199,6 +199,11 @@ tp-yt-app-drawer[opened] ~ ytd-page-manager #header ytd-feed-filter-chip-bar-ren
 
 /* VIDEO PAGE */
 /* Video title */
+/* Fix title font */
+h1, h1 > span, #title-text #title, .ytLockupMetadataViewModelTitle > span {
+  font-family: Roboto, Arial, sans-serif !important;
+}
+
 /* Shadow */
 h1 yt-formatted-string[force-default-style] {
   text-shadow: calc(var(--showshadowtitle) * 1px) calc(var(--showshadowtitle) * 1px) calc(var(--showshadowtitle) * 3px) var(--shadowtitles);
