@@ -200,7 +200,7 @@ tp-yt-app-drawer[opened] ~ ytd-page-manager #header ytd-feed-filter-chip-bar-ren
 /* VIDEO PAGE */
 /* Video title */
 /* Fix title font */
-h1, h1 > span, #title-text #title, .ytLockupMetadataViewModelTitle > span {
+h1, h1 > span, h2, h2 > span, #title-text #title, .ytLockupMetadataViewModelTitle > span {
   font-family: Roboto, Arial, sans-serif !important;
 }
 
@@ -320,10 +320,9 @@ ytd-browse:not([page-subtype=home], [page-subtype=subscriptions]) .ytLockupViewM
   /* Glow effect */
 }
 ytd-browse:not([page-subtype=home], [page-subtype=subscriptions]) .ytLockupViewModelMetadata .ytLockupMetadataViewModelHeadingReset:not(:has(.ytLockupMetadataViewModelTitle[aria-label])) span {
-  font-family: Calibri;
-  text-shadow: 0px 0px 2px black;
-  filter: drop-shadow(0px 0px 3px var(--shadowgeneral));
-  font-size: 18px;
+  text-shadow: 0px 0px 1px black;
+  filter: drop-shadow(0px 0px 2px var(--shadowgeneral));
+  font-size: 16px;
 }
 ytd-browse:not([page-subtype=home], [page-subtype=subscriptions]) .ytLockupViewModelMetadata {
   /* Playlist description */

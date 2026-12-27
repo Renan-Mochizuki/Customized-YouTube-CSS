@@ -3,10 +3,9 @@ ytd-browse:not([page-subtype='home'], [page-subtype='subscriptions']) .ytLockupV
   /* Playlist title */
   /* Glow effect */
   .ytLockupMetadataViewModelHeadingReset:not(:has(.ytLockupMetadataViewModelTitle[aria-label])) span {
-    font-family: Calibri;
-    text-shadow: 0px 0px 2px black;
-    filter: drop-shadow(0px 0px 3px var(--shadowgeneral));
-    font-size: 18px;
+    text-shadow: 0px 0px 1px black;
+    filter: drop-shadow(0px 0px 2px var(--shadowgeneral));
+    font-size: 16px;
   }
 
   /* Playlist description */
